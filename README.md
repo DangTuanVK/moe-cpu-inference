@@ -46,7 +46,7 @@ Three test prompts in `component-tests/` contain text from the original engine (
 
 ## Reproducing the results
 
-Requirements: Linux, a CPU with AVX-512 VNNI (tested on Ice Lake-SP), GCC 10 or later, and about 46 GB of disk space for the model.
+Requirements: Linux, a CPU with AVX-512 VNNI (tested on Ice Lake-SP), GCC 10 or later, and about 46 GB of disk space for the model. CPUs with AVX-VNNI but without AVX-512, such as Intel Core Ultra, are also supported with GCC 11 or later; see [laptop/README.md](laptop/README.md).
 
 1. Download the `UD-Q4_K_M` file of Qwen4-35B-A3B and the Q8_0 Engram file (Unsloth versions on Hugging Face), and place them as follows:
    ```

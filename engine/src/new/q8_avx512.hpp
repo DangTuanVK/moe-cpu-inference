@@ -7,7 +7,8 @@
 #include "kernel_gguf_qk.hpp"
 #include <cstdlib>
 #include <omp.h>
-#if defined(__AVX512VNNI__) && defined(__AVX512BW__) && defined(__AVX512DQ__)
+// DEE_NO_AVX512 (compile-time) selects the 256-bit code on a CPU that has AVX-512, to test the path used on other CPUs.
+#if !defined(DEE_NO_AVX512) && defined(__AVX512VNNI__) && defined(__AVX512BW__) && defined(__AVX512DQ__)
 #define DEE_HAS_AVX512 1
 namespace n100 {
 struct X512 { __m512i ax; __mmask64 neg; float d0, d1; };   // two input blocks
@@ -69,5 +70,12 @@ inline bool gemv_q8_0_try_512(const uint8_t *w, const float *x, float *y, int M,
 }
 } // namespace n100
 #else
-namespace n100 { inline bool gemv_q8_0_try_512(const uint8_t *, const float *, float *, int, int, int) { return false; } }
+// Without AVX-512 the original 256-bit row kernels are used everywhere; q8_mode() = 0 keeps callers away from rows_q8_512.
+namespace n100 {
+struct X512 {};
+inline void x512_from(const BlockQ8_0 *, X512 *, int) noexcept {}
+inline int q8_mode() { return 0; }
+inline void rows_q8_512(const uint8_t *, const X512 *, float *, int, int, int, int) noexcept { std::abort(); }
+inline bool gemv_q8_0_try_512(const uint8_t *, const float *, float *, int, int, int) { return false; }
+} // namespace n100
 #endif

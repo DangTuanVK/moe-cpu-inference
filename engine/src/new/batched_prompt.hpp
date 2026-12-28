@@ -167,8 +167,13 @@ struct BatchedPrompt {
                         }
                         out[std::size_t(b) * 4096 + r] = hsum256_ps_qk(mo);
                         if (save && b < B - 1) {
-                            __m512i *d = reinterpret_cast<__m512i *>(S_after[b].data() + std::size_t(dli) * VH * 16384 + std::size_t(r) * HD);
-                            for (int i = 0; i < 4; ++i) _mm512_stream_si512(d + i, _mm512_loadu_si512(Sr + i * 32));
+                            __m256i *d = reinterpret_cast<__m256i *>(S_after[b].data() + std::size_t(dli) * VH * 16384 + std::size_t(r) * HD);
+                            const __m256i *f = reinterpret_cast<const __m256i *>(Sr);
+#ifdef DEE_HAS_AVX512
+                            for (int i = 0; i < 8; i += 2) _mm512_stream_si512(reinterpret_cast<__m512i *>(d + i), _mm512_loadu_si512(f + i));
+#else
+                            for (int i = 0; i < 8; ++i) _mm256_stream_si256(d + i, _mm256_loadu_si256(f + i));
+#endif
                         }
                     }
                 }
