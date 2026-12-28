@@ -23,8 +23,8 @@ The first commit of this repository contains only the original files. The second
 | 4.1 Experts in one parallel region | `engine/src/new/moe_merged.hpp` | `DEE_MOE_MERGED=0` disables it |
 | 4.2 Batched prompt processing | `engine/src/new/batched_prompt.hpp` | `DEE_BATCH=0/16/64/128` (default 64) |
 | 4.3 Adaptive speculative decoding | `engine/src/new/speculative.hpp` | `DEE_DRAFT=0/1/3/auto`; `auto` is adaptive (default off) |
-| 5.4 AVX-512 kernels | `engine/src/new/q8_avx512.hpp` | `DEE_Q8=0/1/4` |
-| 5.4 2 MB pages | `engine/src/new/large_pages.hpp` | `DEE_PAGES=0/1/2` |
+| 5.5 AVX-512 kernels | `engine/src/new/q8_avx512.hpp` | `DEE_Q8=0/1/4` |
+| 5.5 2 MB pages | `engine/src/new/large_pages.hpp` | `DEE_PAGES=0/1/2` |
 
 ## Directories
 
@@ -32,11 +32,11 @@ The first commit of this repository contains only the original files. The second
 |---|---|
 | `engine/` | Modified engine |
 | `bandwidth-analysis/` | Memory bandwidth, bytes read per token, time per block, comparison with `llama.cpp` (Table 1) |
-| `component-tests/` | Separate tests of the MoE block, kernels, batching, speculative decoding and large pages (Table 4) |
+| `component-tests/` | Separate tests of the MoE block, kernels, batching, speculative decoding and large pages (Table 5) |
 | `router-traces/` | Router traces: 8 expert indices × 40 layers per token (`*.bin`, uint8) |
 | `main-results/` | Repeated measurements for Tables 2 and 3, and distinct experts per batch size (Figure 1) |
 
-The log for Tables 2 and 3 is `main-results/results-tables-2-3.txt`; the generated text and engine messages of each run are in `main-results/results-tables-2-3/`. In the log, `doc` is the prompt test (Table 2), `sinh` the generation test (Table 3), `goc` the baseline, `gop` the merged version, `lo16`, `lo64` and `lo128` the batch sizes, and `nong` the warm-up run.
+The log for Tables 2 and 3 is `main-results/results-tables-2-3.txt`; Table 4 (total time) is calculated from the same log, as prompt time plus 200 tokens divided by the generation speed. The generated text and engine messages of each run are in `main-results/results-tables-2-3/`. In the log, `doc` is the prompt test (Table 2), `sinh` the generation test (Table 3), `goc` the baseline, `gop` the merged version, `lo16`, `lo64` and `lo128` the batch sizes, and `nong` the warm-up run.
 
 The result files (`*.txt`) are the unmodified output of earlier versions of the scripts and contain Vietnamese labels: `luồng` means threads, `lần` run, `đọc` prompt processing, `sinh` generation, `gốc` baseline, `gộp` merged, `lượt` step, `nháp` draft, `nhận` accepted, `giống` identical, `bỏ` rejected run, `DOC LO` batched prompt processing, `SUY DOAN` speculative decoding, `TRANG` or `trang` pages, `doan` draft length (`tu` is adaptive), `XONG` done, `anh`/`ma`/`viet` English/source code/Vietnamese text, and `khác` the average number of cores used by other processes during the run.
 
