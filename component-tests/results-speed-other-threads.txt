@@ -1,0 +1,6 @@
+goc 4 luồng lần 1 [khác 0.4] [11.49 tok/s | BEST 11.81 | 80 tok | prefill 4184 ms (11.2 tok/s) | dense 39.6 + hc 10.5 + ple 0.7 + moe 34.5 + io 0.0 + lm 1.7 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/20
+gop 4 luồng lần 1 [khác 0.4] [12.20 tok/s | BEST 12.39 | 80 tok | prefill 3887 ms (12.1 tok/s) | dense 39.7 + hc 10.5 + ple 0.7 + moe 29.4 + io 0.0 + lm 1.6 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/20
+goc 8 luồng lần 1 [khác 0.5] [17.53 tok/s | BEST 18.22 | 80 tok | prefill 2789 ms (16.9 tok/s) | dense 24.8 + hc 7.1 + ple 0.6 + moe 23.2 + io 0.0 + lm 1.3 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/204
+gop 8 luồng lần 1 [khác 0.4] [19.34 tok/s | BEST 19.86 | 80 tok | prefill 2436 ms (19.3 tok/s) | dense 25.1 + hc 7.2 + ple 0.7 + moe 17.3 + io 0.0 + lm 1.4 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/204
+goc 16 luồng lần 1 [khác 0.4] [22.38 tok/s | BEST 23.42 | 80 tok | prefill 2246 ms (20.9 tok/s) | dense 17.9 + hc 5.4 + ple 0.6 + moe 19.1 + io 0.0 + lm 1.6 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/204
+gop 16 luồng lần 1 [khác 0.4] [26.66 tok/s | BEST 27.41 | 80 tok | prefill 1770 ms (26.6 tok/s) | dense 17.9 + hc 5.5 + ple 0.6 + moe 12.1 + io 0.0 + lm 1.4 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 126/204

@@ -1,0 +1,9 @@
+/models/
+/dynamic-engram-engine/
+/engine/dee*
+/engine/lib/
+/component-tests/moe_block
+/component-tests/q8_kernels
+/main-results/outputs/
+__pycache__/
+/bandwidth-analysis/memory_bandwidth

@@ -1,7 +1,12 @@
+// Modified from dynamic-engram-engine (commit 3fc6f56); see CHANGES.md.
 #include "cli_line_editor.hpp"
 #include "cli_tui_renderer.hpp"
 #include "qwen4_cross_session_sam.hpp"
 #include "qwen4_hot_profile.hpp"
+// [MODIFIED] begin
+#include "new/speculative.hpp"
+#include "new/large_pages.hpp"
+// [MODIFIED] end
 #include "qwen4_moe_runtime.hpp"
 #include "qwen4_sam_seed.hpp"
 #include "qwen4_session_state.hpp"
@@ -535,6 +540,9 @@ int main(int argc, char **argv) try {
     const double t0 = Qwen4MoeRuntime::now_ms();
     GgufModelFile gguf;
     gguf.open_and_parse(model_path);
+    // [MODIFIED] begin
+    if (native_mode) copy_weights(gguf, threads);
+    // [MODIFIED] end
     const double t_parse = Qwen4MoeRuntime::now_ms() - t0;
 
     if (tokenizer_info) {
@@ -888,6 +896,9 @@ int main(int argc, char **argv) try {
         sam_only_active = true;
         rt.ensure_batch_verify_buffers(1);
     }
+    // [MODIFIED] begin
+    if (native_mode && Speculative::enabled() && Speculative::source_enabled("mtp") && !rt.enable_mtp(256)) std::fprintf(stderr, "[WARN] could not load MTP\n");
+    // [MODIFIED] end
     const double t_load = Qwen4MoeRuntime::now_ms() - t0;
 
     // The banner used to hardcode "6L A2-8L + 34L HYBRID_25B" even for a cache built with
@@ -1047,6 +1058,10 @@ int main(int argc, char **argv) try {
         std::signal(SIGINT, handle_sigint_chat);
     }
 
+    // [MODIFIED] begin
+    BatchedPrompt batched(rt);
+    int p_last_batch = 0, n_last_batch = 0;
+    // [MODIFIED] end
     auto run_turn = [&](const std::vector<int32_t> &in_toks, int &pos, bool stream_out,
                         PrefillSurpriseSlice *surprise_slice = nullptr,
                         const std::function<void()> &on_after_prefill = nullptr,
@@ -1102,7 +1117,25 @@ int main(int argc, char **argv) try {
                               surprise_slice);
             pos += n_in;
         } else if (!prefill_already_done) {
-            for (int i = 0; i < n_in; ++i) {
+            // [MODIFIED] begin
+            // original: for (int i = 0; i < n_in; ++i) {
+            int i0 = 0;
+            if (native_mode && BatchedPrompt::batch_size() > 1 && n_in > 1) {
+                BatchedPrompt &bp = batched;
+                if (bp.supported()) {
+                    bp.t_dense = bp.t_hc = bp.t_moe = bp.t_ple = 0;
+                    for (; i0 < n_in; ) {
+                        const int nb = std::min(BatchedPrompt::batch_size(), n_in - i0);
+                        bp.run(in_toks.data() + i0, nb, pos, i0 + nb == n_in);
+                        i0 += nb; pos += nb; p_last_batch = pos - nb; n_last_batch = nb;
+                    }
+                    const double el = Qwen4MoeRuntime::now_ms() - tp0;
+                    std::fprintf(stderr, "[BATCHED PROMPT %d] %d tok, %.1f tok/s | ms/tok: dense %.2f hc %.2f ple %.2f moe %.2f\n", BatchedPrompt::batch_size(), n_in, 1000.0 * n_in / el,
+                                 bp.t_dense / n_in, bp.t_hc / n_in, bp.t_ple / n_in, bp.t_moe / n_in);
+                }
+            }
+            for (int i = i0; i < n_in; ++i) {
+            // [MODIFIED] end
                 const bool last = (i + 1 == n_in);
                 rt.forward_token(in_toks[static_cast<std::size_t>(i)], pos++, last);
                 if (show_pref_prog && (((i + 1) % 64 == 0) || last)) {
@@ -1236,7 +1269,19 @@ int main(int argc, char **argv) try {
         bool forced_close_active = false;
         std::size_t forced_close_idx = 0;
 
-        if (!mtp_active && !dflash2_active && !sam_only_active) {
+        // [MODIFIED] begin
+        // original: if (!mtp_active && !dflash2_active && !sam_only_active) {
+        if (native_mode && Speculative::enabled() && eff_think_budget <= 0 && batched.supported()) {
+            Speculative sd(rt, batched);
+            if (n_last_batch > 1 && p_last_batch + n_last_batch == pos) sd.prime(rt.token_history, p_last_batch, n_last_batch); else rt.mtp.kv_valid_start = pos - 1;
+            batched.t_dense = batched.t_hc = batched.t_moe = batched.t_ple = 0;
+            sd.generate(next_tok, pos, gen, max_gen, max_seq, g_stop_gen, emit_piece,
+                [&](const float *lg) { return sample_primary(lg, rt.vocab_size, temp, 20, 0.95f, repeat_penalty, presence_penalty, assistant_history, rng); },
+                [&](int32_t t) { return t == im_end_id || t == gguf.eos_id; },
+                [&](double ms, int n) { for (int i = 0; i < n; ++i) step_ms_per_tok.push_back(ms / n); total_dec_wall_ms += ms; tot_trunk_toks += n; tot_active_exp += n * 320; });
+            sd.report();
+        } else if (!mtp_active && !dflash2_active && !sam_only_active) {
+        // [MODIFIED] end
             while (gen < max_gen && pos < max_seq - 1 && !g_stop_gen) {
                 if (next_tok == im_end_id || next_tok == gguf.eos_id) break;
                 if (!forced_close_active && eff_think_budget > 0 && in_think &&

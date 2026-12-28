@@ -1,3 +1,4 @@
+// Modified from dynamic-engram-engine (commit 3fc6f56); see CHANGES.md.
 #pragma once
 
 #include <algorithm>
@@ -707,7 +708,15 @@ inline float vec_dot_q8_0_q8_0_vnni(const uint8_t *row_src, const BlockQ8_0 *xq,
     return hsum256_ps_qk(_mm256_add_ps(acc0, acc1));
 }
 
+// [MODIFIED] begin
+// Defined in new/q8_avx512.hpp; returns false when AVX-512 is not used.
+inline bool gemv_q8_0_try_512(const uint8_t *w, const float *x, float *y, int M, int K, int nt);
+// [MODIFIED] end
+
 inline void gemv_q8_0_vnni(const uint8_t *w_base, const float *x, float *y, int M, int K, int num_threads) {
+    // [MODIFIED] begin
+    if (gemv_q8_0_try_512(w_base, x, y, M, K, num_threads)) return;
+    // [MODIFIED] end
     const int nb = K / 32;
     BlockQ8_0 xq_stack[512]; // up to K = 16384 on stack!
     assert(nb <= 512);

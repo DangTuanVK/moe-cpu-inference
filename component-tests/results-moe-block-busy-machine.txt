@@ -1,0 +1,16 @@
+lần 1 [trước 1, sau 1]  1 luồng | A 204.02 ms (min 190.54) | B 197.62 ms (min 188.15) | giảm  6.40 ms, nhanh 1.03x | 786 MB/token: A 3.9 B 4.0 GB/s | vùng rỗng 0.15 us, rào chắn 0.09 us | token khác byte: 0/14 | 0
+lần 1 [trước 1, sau 1]  4 luồng | A  64.92 ms (min 46.62) | B  54.08 ms (min 52.06) | giảm 10.83 ms, nhanh 1.20x | 786 MB/token: A 12.1 B 14.5 GB/s | vùng rỗng 2.74 us, rào chắn 0.34 us | token khác byte: 0/64 | 0
+lần 1 [trước 1, sau 0]  8 luồng | A  41.08 ms (min 19.97) | B  29.18 ms (min 15.87) | giảm 11.90 ms, nhanh 1.41x | 786 MB/token: A 19.1 B 26.9 GB/s | vùng rỗng 2.86 us, rào chắn 1.20 us | token khác byte: 0/64 | 0
+lần 1 [trước 0, sau 0] 16 luồng | A  15.35 ms (min 14.86) | B  10.20 ms (min 10.06) | giảm  5.15 ms, nhanh 1.50x | 786 MB/token: A 51.2 B 77.0 GB/s | vùng rỗng 2.46 us, rào chắn 0.95 us | token khác byte: 0/64 | 0
+lần 1 [trước BAN(23), sau BAN(24)] 24 luồng | A  68.34 ms (min 23.66) | B  28.11 ms (min 18.16) | giảm 40.23 ms, nhanh 2.43x | 786 MB/token: A 11.5 B 28.0 GB/s | vùng rỗng 13.78 us, rào chắn 5.29 us | token khác byte: 0/64 | 0
+lần 2 [trước BAN(24), sau 1]  1 luồng | A 223.40 ms (min 215.18) | B 218.81 ms (min 99.26) | giảm  4.59 ms, nhanh 1.02x | 786 MB/token: A 3.5 B 3.6 GB/s | vùng rỗng 0.31 us, rào chắn 0.16 us | token khác byte: 0/14 | 0
+lần 2 [trước 1, sau 1]  4 luồng | A  66.48 ms (min 51.54) | B  54.03 ms (min 47.93) | giảm 12.45 ms, nhanh 1.23x | 786 MB/token: A 11.8 B 14.5 GB/s | vùng rỗng 2.59 us, rào chắn 1.00 us | token khác byte: 0/64 | 0
+lần 2 [trước 1, sau 1]  8 luồng | A  46.42 ms (min 30.40) | B  29.28 ms (min 16.32) | giảm 17.15 ms, nhanh 1.59x | 786 MB/token: A 16.9 B 26.8 GB/s | vùng rỗng 2.88 us, rào chắn 1.20 us | token khác byte: 0/64 | 0
+lần 2 [trước 1, sau 1] 16 luồng | A  28.73 ms (min 25.47) | B  23.44 ms (min 10.22) | giảm  5.29 ms, nhanh 1.23x | 786 MB/token: A 27.3 B 33.5 GB/s | vùng rỗng 4.46 us, rào chắn 2.33 us | token khác byte: 0/64 | 0
+lần 2 [trước 1, sau BAN(5)] 24 luồng | A  28.02 ms (min 15.75) | B  21.87 ms (min 8.62) | giảm  6.14 ms, nhanh 1.28x | 786 MB/token: A 28.0 B 35.9 GB/s | vùng rỗng 7.50 us, rào chắn 3.46 us | token khác byte: 0/64 | 0
+lần 3 [trước BAN(24), sau BAN(24)]  1 luồng | A 220.76 ms (min 216.45) | B 215.46 ms (min 213.09) | giảm  5.29 ms, nhanh 1.02x | 786 MB/token: A 3.6 B 3.6 GB/s | vùng rỗng 0.30 us, rào chắn 0.16 us | token khác byte: 0/14 | 0
+lần 3 [trước BAN(24), sau 1]  4 luồng | A  58.84 ms (min 53.56) | B  54.24 ms (min 51.59) | giảm  4.61 ms, nhanh 1.08x | 786 MB/token: A 13.4 B 14.5 GB/s | vùng rỗng 3.37 us, rào chắn 0.34 us | token khác byte: 0/64 | 0
+lần 3 [trước 1, sau 1]  8 luồng | A  46.40 ms (min 31.38) | B  29.34 ms (min 16.02) | giảm 17.06 ms, nhanh 1.58x | 786 MB/token: A 16.9 B 26.8 GB/s | vùng rỗng 2.82 us, rào chắn 1.20 us | token khác byte: 0/64 | 0
+lần 3 [trước 1, sau 1] 16 luồng | A  29.17 ms (min 17.58) | B  23.49 ms (min 10.17) | giảm  5.68 ms, nhanh 1.24x | 786 MB/token: A 26.9 B 33.4 GB/s | vùng rỗng 5.09 us, rào chắn 2.32 us | token khác byte: 0/64 | 0
+lần 3 [trước 1, sau 1] 24 luồng | A  28.07 ms (min 14.89) | B  21.89 ms (min 8.61) | giảm  6.18 ms, nhanh 1.28x | 786 MB/token: A 28.0 B 35.9 GB/s | vùng rỗng 8.57 us, rào chắn 2.13 us | token khác byte: 0/64 | 0
+XONG

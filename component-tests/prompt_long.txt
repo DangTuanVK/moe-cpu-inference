@@ -1,0 +1,42 @@
+Summarize this text.
+
+# Post-Mortem: `dynamic-engram-engine`  Methodology, Benchmarks, Refuted Hypotheses, and Lessons for Others
+
+- **Report Date:** 2026-12-21
+- **Code Baseline Commit:** `db8f1d7` (`main`); tiered cache v2 retirement verdict: `X3  RETIRE` ([CLOSING.md](CLOSING.md))
+- **Reference Hardware:** GMKtec NucBox G3  Intel(R) N100 (4C/4T Gracemont, AVX2 + FMA3 + F16C + hardware `AVX-VNNI`, 6W TDP, 1 DDR4-3200 16 GB RAM, 6 MB L3, Intel UHD Xe-LP iGPU, NVMe SSD)
+- **Target Model:** `Qwen4-35B-A3B` (`UD-Q4_K_M`, 57B total with 20.5B static Engram table on NVMe; 40 layers: 30 Gated DeltaNet FP16 + 10 QSA INT8 KV + 4-Branch Hyper-Connections + 256 MoE experts top-8)
+
+---
+
+## 1. Final Verdict
+
+We are closing `dynamic-engram-engine` with two hard, empirically verified outcomes:
+
+1. **Tiered Cache v2 (`A2-8L / HYBRID`) is retired (`X3  RETIRE`, [CLOSING.md](CLOSING.md)):** it speeds up decoding ~3 over the legacy `--native` path (`11.4` vs `3.4 tok/s`), but fails the pre-committed Gate G1 quality bar (**`62.50%` top-1, `KL = 3.063`** vs `95% / 0.05`), and the loss grows with sequence depth (`8597.5%` at positions `1049`  `5769%` beyond position `50`). The same failure mode applies to re-quantizing only the 220 `dense` tensors (`Q8_0  Q5_K / Q4_0`, "Inverse-UD").
+2. **The only path that delivers both a major speedup and Gate G1 PASS is native `AVX-VNNI` without weight compression (commit `db8f1d7`):** adding missing `vpdpbusd` kernels with **per-32 activation quantization (`BlockQ8_0`)** for `Q8_0`, `Q4_K`, `Q5_K`, and zero-allocation `IQ4_XS` while keeping the MoE router in exact FP32 sped up `--native` by **2.02.9** (`replay 2.10  4.73 tok/s`, `gen 30 avg 2.12  4.29 tok/s`, **`BEST 5.81 tok/s`**, `prefill 41.1  14.0 s`, `dense 18.76 GB/s`) with **`97.50%` top-1 and `KL = 0.04837` (Gate G1 PASS on `en_tech`)**.
+
+---
+
+## 2. Repository Inventory (What Survives)
+
+| Area | Files / Tools | Status & Real Value |
+|---|---|---|
+| **Native GGUF VNNI kernels (`db8f1d7`)** | [`src/kernel_gguf_qk.hpp`](src/kernel_gguf_qk.hpp), [`src/qwen4_moe_runtime.hpp`](src/qwen4_moe_runtime.hpp) | **ACTIVE, Gate G1 PASS (`en_tech`)**: `Q8_0`/`Q4_K`/`Q5_K`/`IQ4_XS` per-32 `BlockQ8_0` AVX-VNNI + exact FP32 MoE router. |
+| **Fast BPE Tokenizer** | [`tools/tokenizer_bench.cpp`](tools/tokenizer_bench.cpp), `ctest -R tokenizer_ids` | **SURVIVES ([`RESULTS.md`](RESULTS.md) R-13)**: **6.17.3** (cold) and **16.019.4** (warm) faster on a 4 MiB corpus, **ID-for-ID identical**. |
+| **Gate G1 Quality Harness** | [`tools/quality_eval.py`](tools/quality_eval.py), [`tools/gate_g1.sh`](tools/gate_g1.sh), [`tools/gate_attrib.sh`](tools/gate_attrib.sh), `--dump-logits-jsonl`, `--replay-tokens` | **SURVIVES (R-14)**: reproducible teacher-forcing protocol with 50-token windowing; lets you kill any lossy optimization in minutes. |
+| **Model-Free Test Suite** | `dynamic_engram_kernel_numeric` (8/8), `dynamic_engram_smoke_test` (21/21), `tests/logit_dump.test.cpp`, `tokenizer_ids` | **SURVIVES (R-12)**: 100% PASS, verifying kernel numerics to `59  10` relative error and User-Engram / SAM / KV-splice invariants. |
+| **Tiered Cache v2 (`A2-8L / HYBRID`)** | `--build-cache`, `--expert-fmt auto\|a2_8l` | **RETIRED (`X3  RETIRE`)**: retained strictly as a research artefact to reproduce the negative result. |
+| **User-Engram + QSA KV-Splice + 160B `.moe_fp`** | `.engram_delta`, `.qsa_kv`, `.moe_fp`, Surprise Gate | **SURVIVES (smoke 21/21)**: independent of cache v2, 100% offline on NVMe (`0 B RAM` for the 20.5B static Engram table). |
+
+---
+
+## 3. Full Benchmarks (Intel N100, GMKtec NucBox G3)
+
+Historical figures come from the authoritative [RESULTS.md](RESULTS.md); close-out phase figures (2026-12-21) were measured directly on the same reference machine.
+
+### 3.1. Hardware & System Baselines from the Repository ([RESULTS.md](RESULTS.md))
+
+| Benchmark | Measured Result | Status | Notes / Context |
+|---|---|---|---|
+| **STREAM AVX2 read (512 MiB  6)** | **`21.67 GB/s`** (`2T 21.51 / 3T 21.65 / 4T 20.9

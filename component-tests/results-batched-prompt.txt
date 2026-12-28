@@ -1,0 +1,14 @@
+prompt_ngan.txt lô 0 kernel 0 [khác 0.6]  prefill 27648 ms (30.3 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 0 [khác 0.4] [DOC LO 64] 837 tok, 89.3 tok/s | ms/tok: dense 3.85 hc 1.91 ple 0.50 moe 4.92 prefill 9371 ms (89.3 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 1 [khác 0.4] [DOC LO 64] 837 tok, 87.8 tok/s | ms/tok: dense 4.16 hc 1.84 ple 0.50 moe 4.88 prefill 9533 ms (87.8 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 4 [khác 0.4] [DOC LO 64] 837 tok, 91.5 tok/s | ms/tok: dense 3.89 hc 1.69 ple 0.50 moe 4.83 prefill 9148 ms (91.5 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 0 [khác 0.5] [DOC LO 64] 837 tok, 89.0 tok/s | ms/tok: dense 3.88 hc 1.91 ple 0.50 moe 4.92 prefill 9402 ms (89.0 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 1 [khác 0.4] [DOC LO 64] 837 tok, 87.9 tok/s | ms/tok: dense 4.15 hc 1.83 ple 0.50 moe 4.89 prefill 9522 ms (87.9 tok/s)  ctx 844 
+prompt_ngan.txt lô 64 kernel 4 [khác 0.4] [DOC LO 64] 837 tok, 91.6 tok/s | ms/tok: dense 3.89 hc 1.68 ple 0.50 moe 4.84 prefill 9136 ms (91.6 tok/s)  ctx 844 
+prompt_ngan.txt lô 16 kernel 4 [khác 0.4] [DOC LO 16] 837 tok, 68.1 tok/s | ms/tok: dense 4.20 hc 1.91 ple 0.51 moe 8.04 prefill 12288 ms (68.1 tok/s)  ctx 844 
+prompt_ngan.txt lô 128 kernel 4 [khác 0.5] [DOC LO 128] 837 tok, 95.1 tok/s | ms/tok: dense 3.79 hc 1.58 ple 0.50 moe 4.63 prefill 8798 ms (95.1 tok/s)  ctx 844 
+prompt2000.txt lô 64 kernel 4 [khác 0.4] [DOC LO 64] 1554 tok, 90.3 tok/s | ms/tok: dense 4.05 hc 1.70 ple 0.50 moe 4.82 prefill 17219 ms (90.3 tok/s)  ctx 1561 
+prompt2000.txt lô 64 kernel 4 [khác 0.4] [DOC LO 64] 1554 tok, 90.1 tok/s | ms/tok: dense 4.06 hc 1.71 ple 0.50 moe 4.82 prefill 17240 ms (90.1 tok/s)  ctx 1561 
+prompt2000.txt lô 64 kernel 4 [khác 0.4] [DOC LO 64] 1554 tok, 90.3 tok/s | ms/tok: dense 4.04 hc 1.69 ple 0.50 moe 4.83 prefill 17201 ms (90.3 tok/s)  ctx 1561 
+prompt2000.txt lô 128 kernel 4 [khác 0.4] [DOC LO 128] 1554 tok, 93.8 tok/s | ms/tok: dense 3.93 hc 1.58 ple 0.50 moe 4.64 prefill 16575 ms (93.8 tok/s)  ctx 1561 
+XONG

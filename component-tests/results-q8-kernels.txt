@@ -1,0 +1,28 @@
+bỏ: kernel [khác 5.1]
+bỏ: kernel [khác 8.1]
+kernel [khác 0.8]  1 luồng | 80 ma trận, 1337 MB, khác bit: 0 | 256 122.84 ms 10.9 GB/s | 512x1 122.39 ms 10.9 GB/s | 512x4 127.12 ms 10.5 GB/s | chỉ đọc 98.45 ms 13.6 GB/s | trong cache, mỗi lõi: 29.6 23.6 25.8 GB/s
+kernel [khác 1.6]  4 luồng | 80 ma trận, 1337 MB, khác bit: 0 | 256 34.50 ms 38.7 GB/s | 512x1 34.12 ms 39.2 GB/s | 512x4 36.48 ms 36.6 GB/s | chỉ đọc 26.06 ms 51.3 GB/s | trong cache, mỗi lõi: 30.0 24.2 26.3 GB/s
+bỏ: kernel [khác 9.9]
+kernel [khác 1.4]  8 luồng | 80 ma trận, 1337 MB, khác bit: 0 | 256 20.35 ms 65.7 GB/s | 512x1 20.09 ms 66.6 GB/s | 512x4 21.58 ms 61.9 GB/s | chỉ đọc 15.20 ms 87.9 GB/s | trong cache, mỗi lõi: 29.0 24.1 25.9 GB/s
+kernel [khác 0.6] 16 luồng | 80 ma trận, 1337 MB, khác bit: 0 | 256 13.84 ms 96.6 GB/s | 512x1 13.96 ms 95.8 GB/s | 512x4 15.13 ms 88.3 GB/s | chỉ đọc 11.49 ms 116.4 GB/s | trong cache, mỗi lõi: 29.5 24.1 26.2 GB/s
+kernel [khác 1.6] 24 luồng | 80 ma trận, 1337 MB, khác bit: 0 | 256 12.81 ms 104.4 GB/s | 512x1 12.95 ms 103.2 GB/s | 512x4 14.28 ms 93.6 GB/s | chỉ đọc 12.21 ms 109.5 GB/s | trong cache, mỗi lõi: 28.2 23.6 26.2 GB/s
+bỏ: engine DEE_Q8=0 lần 1 [khác 2.6]
+engine DEE_Q8=0 lần 1 [khác 0.6] [27.92 tok/s | BEST 29.51 | 100 tok | prefill 1655 ms (28.4 tok/s) | dense 16.8 + hc 5.3 + ple 0.6 + moe 11.1 + io 0.0 + lm 2.1 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13960 MiB]
+engine DEE_Q8=1 lần 1 [khác 0.5] [27.60 tok/s | BEST 29.28 | 100 tok | prefill 1629 ms (28.9 tok/s) | dense 16.7 + hc 5.3 + ple 0.7 + moe 11.2 + io 0.0 + lm 2.3 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13966 MiB]
+engine DEE_Q8=4 lần 1 [khác 0.5] [27.73 tok/s | BEST 28.87 | 100 tok | prefill 1663 ms (28.3 tok/s) | dense 17.4 + hc 5.2 + ple 0.6 + moe 10.9 + io 0.0 + lm 1.9 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13964 MiB]
+bỏ: engine DEE_Q8=0 lần 2 [khác 2.6]
+engine DEE_Q8=0 lần 2 [khác 1.8] [28.17 tok/s | BEST 29.50 | 100 tok | prefill 1635 ms (28.8 tok/s) | dense 16.7 + hc 5.2 + ple 0.6 + moe 10.9 + io 0.0 + lm 2.0 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13957 MiB]
+engine DEE_Q8=1 lần 2 [khác 1.5] [28.26 tok/s | BEST 29.68 | 100 tok | prefill 1619 ms (29.0 tok/s) | dense 16.6 + hc 5.2 + ple 0.6 + moe 10.9 + io 0.0 + lm 2.0 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13962 MiB]
+engine DEE_Q8=4 lần 2 [khác 1.5] [27.51 tok/s | BEST 28.81 | 100 tok | prefill 1668 ms (28.2 tok/s) | dense 17.4 + hc 5.3 + ple 0.6 + moe 11.0 + io 0.0 + lm 2.0 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13960 MiB]
+engine DEE_Q8=0 lần 3 [khác 0.5] [28.00 tok/s | BEST 29.41 | 100 tok | prefill 1633 ms (28.8 tok/s) | dense 16.7 + hc 5.3 + ple 0.6 + moe 10.9 + io 0.0 + lm 2.2 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13955 MiB]
+bỏ: engine DEE_Q8=1 lần 3 [khác 2.2]
+bỏ: engine DEE_Q8=1 lần 3 [khác 2.6]
+engine DEE_Q8=1 lần 3 [khác 1.5] [28.39 tok/s | BEST 29.58 | 100 tok | prefill 1626 ms (28.9 tok/s) | dense 16.5 + hc 5.3 + ple 0.6 + moe 10.9 + io 0.0 + lm 1.8 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13960 MiB]
+engine DEE_Q8=4 lần 3 [khác 1.4] [27.54 tok/s | BEST 29.03 | 100 tok | prefill 1666 ms (28.2 tok/s) | dense 17.4 + hc 5.3 + ple 0.6 + moe 11.1 + io 0.0 + lm 1.9 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 146/2048 | VmRSS 13962 MiB]
+grep: van-ban-q8.0: No such file or directory
+grep: van-ban-q8.1: No such file or directory
+văn bản DEE_Q8=1 giống
+grep: van-ban-q8.0: No such file or directory
+grep: van-ban-q8.4: No such file or directory
+văn bản DEE_Q8=4 giống
+XONG

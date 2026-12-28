@@ -1,0 +1,10 @@
+token 6347 MB/chuyên gia 2.02
+B=  1 chuyên gia khác nhau/tầng    8.0  lượt gọi    8  nạp/token  8.00 = 100.0%  đều-ngẫu nhiên    8.0  MB/token    647
+B=  2 chuyên gia khác nhau/tầng   13.1  lượt gọi   16  nạp/token  6.57 =  82.2%  đều-ngẫu nhiên   15.8  MB/token    532
+B=  3 chuyên gia khác nhau/tầng   17.5  lượt gọi   24  nạp/token  5.84 =  72.9%  đều-ngẫu nhiên   23.3  MB/token    472
+B=  4 chuyên gia khác nhau/tầng   21.4  lượt gọi   32  nạp/token  5.35 =  66.9%  đều-ngẫu nhiên   30.5  MB/token    432
+B=  8 chuyên gia khác nhau/tầng   33.9  lượt gọi   64  nạp/token  4.24 =  53.0%  đều-ngẫu nhiên   57.4  MB/token    343
+B= 16 chuyên gia khác nhau/tầng   51.9  lượt gọi  128  nạp/token  3.24 =  40.5%  đều-ngẫu nhiên  102.0  MB/token    262
+B= 32 chuyên gia khác nhau/tầng   75.3  lượt gọi  256  nạp/token  2.35 =  29.4%  đều-ngẫu nhiên  163.3  MB/token    190
+B= 64 chuyên gia khác nhau/tầng  103.7  lượt gọi  512  nạp/token  1.62 =  20.3%  đều-ngẫu nhiên  222.4  MB/token    131
+B=128 chuyên gia khác nhau/tầng  136.8  lượt gọi 1024  nạp/token  1.07 =  13.4%  đều-ngẫu nhiên  251.6  MB/token     86

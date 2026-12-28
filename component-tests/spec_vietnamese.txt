@@ -1,0 +1,1 @@
+Giải thích cách hoạt động của bộ nhớ đệm trong CPU, viết bằng tiếng Việt.

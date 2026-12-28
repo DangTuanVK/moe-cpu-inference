@@ -1,0 +1,4 @@
+24 thread lần 1 [khác 40.0] 15.5 tok/s | ms/tok: dense 16.33 hc 15.41 ple 14.55 moe 18.08 || [2.83 tok/s | BEST 5.11 | 80 tok | prefill 53999 ms (15.5 tok/s) | dense 111.6 + hc 109.8 + ple 11.6 + moe 80.6 + io 0.0 + lm 39.8 ms | k_eff 8.00/8 |
+48 thread lần 1 [khác 38.2] 13.7 tok/s | ms/tok: dense 18.94 hc 17.34 ple 15.48 moe 21.06 || [2.36 tok/s | BEST 3.97 | 80 tok | prefill 61067 ms (13.7 tok/s) | dense 127.8 + hc 129.8 + ple 13.2 + moe 106.3 + io 0.0 + lm 46.0 ms | k_eff 8.00/8 
+24 thread lần 2 [khác 39.7] 14.5 tok/s | ms/tok: dense 19.34 hc 16.31 ple 15.20 moe 18.10 || [2.90 tok/s | BEST 5.48 | 80 tok | prefill 57825 ms (14.5 tok/s) | dense 102.4 + hc 106.4 + ple 12.1 + moe 74.7 + io 0.0 + lm 48.8 ms | k_eff 8.00/8 |
+48 thread lần 2 [khác 38.5] 13.9 tok/s | ms/tok: dense 17.48 hc 17.57 ple 15.50 moe 20.88 || [2.45 tok/s | BEST 5.25 | 80 tok | prefill 60111 ms (13.9 tok/s) | dense 119.4 + hc 121.7 + ple 9.0 + moe 103.1 + io 0.0 + lm 54.0 ms | k_eff 8.00/8 |

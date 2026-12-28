@@ -1,3 +1,4 @@
+// Modified from dynamic-engram-engine (commit 3fc6f56); see CHANGES.md.
 #pragma once
 // Full End-to-End Qwen4-35B-A3B (qwen4exp, ~57B total: 35B MoE + 20.5B Engram) Runtime for Intel N100!
 //   - 40 Trunk Layers: 10 x (3x Gated DeltaNet [32V/16QK d=128, sigmoid output gate] + 1x QSA [16Q/2KV d=256])
@@ -6,6 +7,9 @@
 //   - 256 MoE Experts (8 routed + 1 shared): HYBRID_25B (920 KiB/expert) + 2Q-LRU Hot RAM + io_uring O_DIRECT Cold NVMe
 //   - lm_head (248,320 x 2048 Q8_0): Full-Rank 1-Bit FWHT-256 Sieve (36.4 MiB) -> Exact Q8_0 Top-4096 (~3.5 ms/tok!)
 
+// [MODIFIED] begin
+#include "new/moe_merged.hpp"
+// [MODIFIED] end
 #include "igpu_a2_prefill.hpp"
 #include "lm_head_1bit_sieve.hpp"
 #include "qwen4_dflash2.hpp"
@@ -371,6 +375,24 @@ struct Qwen4MoeRuntime {
                 if (i + 1 < n && (static_cast<uint8_t>(raw[i + 1]) & 0xC0) == 0x80) { i += 2; continue; }
                 return false;
             }
+            // [MODIFIED] begin
+            // Vietnamese: U+01A0/01A1/01AF/01B0 (C6 xx) and U+1E80-U+1EFF (E1 BA|BB xx).
+            // BPE may split these letters, so a truncated prefix at the end of a token is accepted too.
+            if (b0 == 0xC6) {
+                if (i + 1 == n) return true;
+                const uint8_t b1 = static_cast<uint8_t>(raw[i + 1]);
+                if (b1 == 0xA0 || b1 == 0xA1 || b1 == 0xAF || b1 == 0xB0) { i += 2; continue; }
+                return false;
+            }
+            if (b0 == 0xE1) {
+                if (i + 1 == n) return true;
+                const uint8_t b1 = static_cast<uint8_t>(raw[i + 1]);
+                if (b1 != 0xBA && b1 != 0xBB) return false;
+                if (i + 2 == n) return true;
+                if ((static_cast<uint8_t>(raw[i + 2]) & 0xC0) == 0x80) { i += 3; continue; }
+                return false;
+            }
+            // [MODIFIED] end
             if (b0 == 0xE2 && i + 2 < n) {
                 const uint8_t b1 = static_cast<uint8_t>(raw[i + 1]);
                 const uint8_t b2 = static_cast<uint8_t>(raw[i + 2]);
@@ -1378,7 +1400,35 @@ struct Qwen4MoeRuntime {
             const float sh_gate = q4_sigmoid(sh_dot);
             std::memset(moe_acc.data(), 0, D_MODEL * sizeof(float));
 
-            if (mode == Qwen4RunMode::NATIVE_GGUF) {
+            // [MODIFIED] begin
+            // original: if (mode == Qwen4RunMode::NATIVE_GGUF) {
+            // DEE_TRACE=file: record the 8 selected experts, 8 bytes per layer, 40 layers per token.
+            static std::FILE *const f_trace = [] { const char *e = std::getenv("DEE_TRACE"); return e ? std::fopen(e, "wb") : nullptr; }();
+            if (f_trace && !calib_counts) {
+                uint8_t r8[TOP_K]; for (int k = 0; k < TOP_K; ++k) r8[k] = static_cast<uint8_t>(top8[k].second);
+                std::fwrite(r8, 1, TOP_K, f_trace);
+                if (l == N_LAYERS - 1) std::fflush(f_trace);
+            }
+            bool moe_merged_done = false;
+            if (mode == Qwen4RunMode::NATIVE_GGUF && !calib_max && MoeMerged::enabled()) {
+                static_assert(MoeMerged::D == D_MODEL && MoeMerged::H == MOE_INTER && MoeMerged::NX == TOP_K + 1);
+                MoeExpert ex[TOP_K + 1]; float ew[TOP_K + 1];
+                ex[0] = {{L.sh_g, L.t_sh_g}, {L.sh_u, L.t_sh_u}, {L.sh_d, L.t_sh_d}}; ew[0] = sh_gate;
+                for (int k = 0; k < TOP_K; ++k) {
+                    const std::size_t eid = static_cast<std::size_t>(top_e[k]);
+                    ex[k + 1] = {{L.exps_g + eid * L.exp_g_stride, L.t_exps_g}, {L.exps_u + eid * L.exp_u_stride, L.t_exps_u}, {L.exps_d + eid * L.exp_d_stride, L.t_exps_d}};
+                    ew[k + 1] = top_w[k];
+                }
+                if (MoeMerged::supported(ex[0]) && MoeMerged::supported(ex[1])) {
+                    static MoeMerged merged_block;
+                    merged_block.run(ex, ew, mixed_x.data(), moe_acc.data(), num_threads);
+                    st.moe_cpu_ms += (now_ms() - tm0);
+                    moe_merged_done = true;
+                }
+            }
+            if (moe_merged_done) {
+            } else if (mode == Qwen4RunMode::NATIVE_GGUF) {
+            // [MODIFIED] end
                 gemv_ggml_avx2(L.sh_g, L.t_sh_g, mixed_x.data(), sh_g_out.data(), MOE_INTER, D_MODEL, num_threads);
                 gemv_ggml_avx2(L.sh_u, L.t_sh_u, mixed_x.data(), sh_u_out.data(), MOE_INTER, D_MODEL, num_threads);
                 for (int i = 0; i < MOE_INTER; ++i) sh_mid[i] = q4_silu(sh_g_out[i]) * sh_u_out[i];

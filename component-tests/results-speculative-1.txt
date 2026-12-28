@@ -1,0 +1,49 @@
+anh doan=0 [khác 0.4] 28.23 tok/s | BEST 29.55 | 200 tok 
+anh doan=1 [khác 0.4] 30.68 tok/s | BEST 41.79 | 200 tok [văn bản giống]
+[SUY DOAN] 118 lượt, nháp 6.4 ms/lượt, một token 0.0 ms
+  MTP      | k=1: 112 lượt 51.6 ms | nhận 1: 78/112
+  tra 3-5  | k=1: 5 lượt 48.1 ms | nhận 1: 3/5
+  tra 6+   | k=1: 1 lượt 49.5 ms | nhận 1: 0/1
+anh doan=3 [khác 0.4] 26.80 tok/s | BEST 51.27 | 200 tok [văn bản giống]
+[SUY DOAN] 88 lượt, nháp 13.2 ms/lượt, một token 0.0 ms
+  MTP      | k=2: 1 lượt 65.5 ms | k=3: 84 lượt 81.6 ms | nhận 1: 59/85 | nhận 2: 33/59 | nhận 3: 17/33
+  tra 3-5  | k=2: 1 lượt 59.0 ms | k=3: 2 lượt 71.9 ms | nhận 1: 1/3 | nhận 2: 1/1 | nhận 3: 0/1
+  tra 6+  
+anh doan=tu [khác 0.5] 26.08 tok/s | BEST 41.24 | 200 tok [văn bản giống]
+[SUY DOAN] 191 lượt, nháp 2.8 ms/lượt, một token 36.1 ms
+  MTP      | k=0: 176 lượt 36.1 ms | k=1: 9 lượt 112.0 ms | nhận 1: 5/9
+  tra 3-5  | k=1: 5 lượt 49.4 ms | nhận 1: 3/5
+  tra 6+   | k=3: 1 lượt 73.1 ms | nhận 1: 0/1
+viet doan=0 [khác 0.5] 28.31 tok/s | BEST 29.68 | 200 tok 
+viet doan=1 [khác 0.4] 31.79 tok/s | BEST 40.48 | 200 tok [văn bản giống]
+[SUY DOAN] 112 lượt, nháp 7.0 ms/lượt, một token 0.0 ms
+  MTP      | k=1: 111 lượt 52.0 ms | nhận 1: 87/111
+  tra 3-5  | k=1: 1 lượt 47.8 ms | nhận 1: 0/1
+  tra 6+  
+viet doan=3 [khác 0.4] 27.28 tok/s | BEST 51.28 | 200 tok [văn bản giống]
+[SUY DOAN] 85 lượt, nháp 14.0 ms/lượt, một token 0.0 ms
+  MTP      | k=2: 1 lượt 64.5 ms | k=3: 84 lượt 81.3 ms | nhận 1: 60/85 | nhận 2: 37/60 | nhận 3: 18/36
+  tra 3-5 
+  tra 6+  
+viet doan=tu [khác 0.4] 26.29 tok/s | BEST 34.51 | 200 tok [văn bản giống]
+[SUY DOAN] 190 lượt, nháp 3.1 ms/lượt, một token 35.0 ms
+  MTP      | k=0: 179 lượt 35.0 ms | k=1: 9 lượt 118.4 ms | nhận 1: 9/9
+  tra 3-5  | k=1: 2 lượt 51.1 ms | nhận 1: 0/2
+  tra 6+  
+ma doan=0 [khác 0.4] 28.36 tok/s | BEST 29.50 | 200 tok 
+ma doan=1 [khác 0.4] 32.98 tok/s | BEST 42.54 | 200 tok [văn bản giống]
+[SUY DOAN] 108 lượt, nháp 6.1 ms/lượt, một token 0.0 ms
+  MTP      | k=1: 70 lượt 55.3 ms | nhận 1: 60/70
+  tra 3-5  | k=1: 13 lượt 48.8 ms | nhận 1: 7/13
+  tra 6+   | k=1: 25 lượt 49.8 ms | nhận 1: 25/25
+ma doan=3 [khác 0.4] 35.40 tok/s | BEST 56.13 | 200 tok [văn bản giống]
+[SUY DOAN] 65 lượt, nháp 13.4 ms/lượt, một token 0.0 ms
+  MTP      | k=3: 50 lượt 84.4 ms | nhận 1: 42/50 | nhận 2: 32/42 | nhận 3: 19/32
+  tra 3-5  | k=3: 3 lượt 72.0 ms | nhận 1: 3/3 | nhận 2: 3/3 | nhận 3: 3/3
+  tra 6+   | k=3: 12 lượt 74.0 ms | nhận 1: 11/12 | nhận 2: 11/11 | nhận 3: 11/11
+ma doan=tu [khác 0.4] 29.60 tok/s | BEST 56.56 | 200 tok [văn bản giống]
+[SUY DOAN] 154 lượt, nháp 3.5 ms/lượt, một token 35.4 ms
+  MTP      | k=0: 130 lượt 35.4 ms | k=1: 7 lượt 131.1 ms | nhận 1: 7/7
+  tra 3-5  | k=1: 3 lượt 52.2 ms | nhận 1: 1/3
+  tra 6+   | k=1: 1 lượt 48.4 ms | k=3: 13 lượt 74.9 ms | nhận 1: 14/14 | nhận 2: 13/13 | nhận 3: 11/13
+XONG

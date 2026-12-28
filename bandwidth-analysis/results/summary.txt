@@ -1,0 +1,7 @@
+MB mỗi token: dense, hc, ple, moe, lm [1367.4, 361.9, 11.8, 786.0, 44.9] tổng 2572
+ 1 luồng, 3 lần: 3.94 tok/s (3.94-3.94), prefill 3.9 | dense 119.5 hc 34.0 ple 1.6 moe 93.9 lm 4.8 tổng 253.8 ms | GB/s: 11.4 10.6 7.4 8.4 9.3 | chung 10.1
+ 2 luồng, 3 lần: 7.14 tok/s (7.12-7.14), prefill 7.1 | dense 63.6 hc 18.1 ple 1.0 moe 54.6 lm 2.7 tổng 140.0 ms | GB/s: 21.5 20.0 11.8 14.4 16.6 | chung 18.4
+ 4 luồng, 3 lần: 11.98 tok/s (11.97-11.99), prefill 11.8 | dense 37.4 hc 10.6 ple 0.8 moe 33.1 lm 1.6 tổng 83.5 ms | GB/s: 36.6 34.1 14.7 23.7 28.0 | chung 30.8
+ 8 luồng, 3 lần: 17.78 tok/s (17.77-17.84), prefill 17.3 | dense 24.4 hc 7.5 ple 0.6 moe 22.3 lm 1.4 tổng 56.2 ms | GB/s: 56.0 48.3 19.7 35.2 32.0 | chung 45.8
+16 luồng, 3 lần: 22.76 tok/s (22.73-22.78), prefill 21.5 | dense 18.3 hc 5.8 ple 0.6 moe 17.7 lm 1.5 tổng 43.9 ms | GB/s: 74.7 62.4 19.7 44.4 29.9 | chung 58.6
+24 luồng, 3 lần: 23.38 tok/s (23.25-23.40), prefill 21.6 | dense 17.1 hc 5.6 ple 0.6 moe 17.2 lm 2.2 tổng 42.7 ms | GB/s: 80.0 64.6 19.7 45.7 20.4 | chung 60.2

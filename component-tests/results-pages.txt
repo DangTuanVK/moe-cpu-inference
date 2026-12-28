@@ -1,0 +1,14 @@
+trang=0 thread=24 doan=0 lần 1 [khác 1.0] văn bản giống | đọc 25.6 tok/s | ms/tok: dense 4.48 hc 1.85 ple 22.03 moe 10.47 | sinh [13.81 tok/s dense 28.4 + hc 8.3 + ple 17.9 + moe 14.3 + io 0.0 + lm 3.4 ms  
+trang=1 thread=24 doan=0 lần 1 [khác 1.7] văn bản giống | đọc 24.8 tok/s | ms/tok: dense 5.27 hc 2.32 ple 21.82 moe 10.93 | sinh [6.35 tok/s dense 57.7 + hc 38.4 + ple 17.8 + moe 36.5 + io 0.0 + lm 7.1 ms  [TRANG 1] chép 23.7 GB trong 2.3 s, trang 2 MB: 0.0 GB, madvise 0
+trang=2 thread=24 doan=0 lần 1 [khác 0.4] văn bản giống | đọc 93.3 tok/s | ms/tok: dense 3.95 hc 1.48 ple 0.50 moe 4.77 | sinh [27.75 tok/s dense 17.8 + hc 5.6 + ple 0.6 + moe 9.7 + io 0.0 + lm 2.4 ms  [TRANG 2] chép 23.7 GB trong 0.9 s, trang 2 MB: 23.7 GB, madvise 0
+bỏ: trang 0 thread 24 [khác 2.6]
+trang=0 thread=24 doan=0 lần 2 [khác 1.6] văn bản giống | đọc 88.8 tok/s | ms/tok: dense 4.06 hc 1.78 ple 0.51 moe 4.90 | sinh [27.92 tok/s dense 17.8 + hc 5.2 + ple 0.6 + moe 9.9 + io 0.0 + lm 2.2 ms  
+trang=1 thread=24 doan=0 lần 2 [khác 1.2] văn bản giống | đọc 92.9 tok/s | ms/tok: dense 3.87 hc 1.51 ple 0.50 moe 4.87 | sinh [28.57 tok/s dense 17.1 + hc 5.1 + ple 0.6 + moe 9.8 + io 0.0 + lm 2.4 ms  [TRANG 1] chép 23.7 GB trong 1.5 s, trang 2 MB: 0.0 GB, madvise 0
+trang=2 thread=24 doan=0 lần 2 [khác 0.4] văn bản giống | đọc 93.3 tok/s | ms/tok: dense 3.94 hc 1.49 ple 0.50 moe 4.77 | sinh [27.59 tok/s dense 17.9 + hc 5.7 + ple 0.6 + moe 9.8 + io 0.0 + lm 2.3 ms  [TRANG 2] chép 23.7 GB trong 0.9 s, trang 2 MB: 23.7 GB, madvise 0
+trang=0 thread=24 doan=0 lần 3 [khác 1.9] văn bản giống | đọc 90.6 tok/s | ms/tok: dense 3.87 hc 1.75 ple 0.50 moe 4.90 | sinh [28.01 tok/s dense 17.8 + hc 5.2 + ple 0.6 + moe 9.9 + io 0.0 + lm 2.2 ms  
+trang=1 thread=24 doan=0 lần 3 [khác 1.8] văn bản giống | đọc 92.3 tok/s | ms/tok: dense 3.84 hc 1.54 ple 0.50 moe 4.93 | sinh [28.42 tok/s dense 17.2 + hc 5.2 + ple 0.6 + moe 10.0 + io 0.0 + lm 2.2 ms  [TRANG 1] chép 23.7 GB trong 1.5 s, trang 2 MB: 0.0 GB, madvise 0
+trang=2 thread=24 doan=0 lần 3 [khác 1.4] văn bản giống | đọc 93.2 tok/s | ms/tok: dense 3.97 hc 1.48 ple 0.50 moe 4.77 | sinh [27.40 tok/s dense 17.9 + hc 5.6 + ple 0.6 + moe 9.8 + io 0.0 + lm 2.5 ms  [TRANG 2] chép 23.7 GB trong 0.9 s, trang 2 MB: 23.7 GB, madvise 0
+trang=0 thread=48 doan=0 lần 1 [khác 0.6] văn bản giống | đọc 83.4 tok/s | ms/tok: dense 3.80 hc 1.59 ple 0.57 moe 6.02 | sinh [25.70 tok/s dense 18.7 + hc 5.6 + ple 0.7 + moe 9.9 + io 0.0 + lm 4.1 ms  
+trang=0 thread=48 doan=0 lần 2 [khác 0.5] văn bản giống | đọc 83.3 tok/s | ms/tok: dense 3.79 hc 1.60 ple 0.58 moe 6.02 | sinh [26.12 tok/s dense 18.5 + hc 5.6 + ple 0.7 + moe 9.7 + io 0.0 + lm 3.8 ms  
+trang=2 thread=24 doan=tu lần 1 [khác 0.5] văn bản giống | đọc 93.4 tok/s | ms/tok: dense 3.93 hc 1.48 ple 0.51 moe 4.78 | sinh [28.01 tok/s dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [TRANG 2] chép 23.7 GB trong 0.9 s, trang 2 MB: 23.7 GB, madvise 0
+XONG

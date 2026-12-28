@@ -1,0 +1,21 @@
+token: {'anh1': 1546, 'anh2': 690, 'ma1': 1209, 'ma2': 965, 'viet1': 963, 'viet2': 974}
+
+% chuyên gia giữ trong cache mỗi tầng          12.5   25.0   37.5   50.0   62.5   75.0
+chọn ngẫu nhiên                                12.5   25.0   37.5   50.0   62.5   75.0
+biết trước (cùng văn bản)                      54.7   74.1   85.6   92.8   97.0   99.2
+đếm trên 5 văn bản khác                        37.4   56.3   70.4   81.3   89.6   95.1
+đếm trên loại văn bản khác                     31.8   50.1   64.4   75.7   84.7   91.6
+đếm trên văn bản cùng loại                     40.0   58.3   71.7   81.9   89.5   94.8
+LRU, đổi văn bản liên tục                      63.9   80.4   88.8   93.7   96.7   98.5
+đếm giảm dần, đổi văn bản liên tục             51.4   70.8   82.7   90.5   95.3   98.1
+
+Mỗi tầng: 10% chuyên gia (26) nhận 39% lượt; tầng lệch nhất 55%, đều nhất 25%
+Chưa được gọi lần nào: 1.4%
+Trùng với token ngay trước: 35.2%
+Trùng tập 25% nóng nhất giữa các văn bản (%):
+  anh1      100    53    57    47    47    51
+  anh2       53   100    47    54    45    47
+  ma1        57    47   100    66    47    48
+  ma2        47    54    66   100    45    51
+  viet1      47    45    47    45   100    64
+  viet2      51    47    48    51    64   100

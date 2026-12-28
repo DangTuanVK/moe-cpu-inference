@@ -1,0 +1,6 @@
+dee lần 1: [23.24 tok/s | BEST 23.96 | 100 tok | prefill 33780 ms (24.8 tok/s) | dense 18.2 + hc 5.5 + ple 0.6 + moe 16.7 + io 0.0 + lm 2.1 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 936/2048 | VmRSS 19211 MiB]
+dee lần 2: [23.27 tok/s | BEST 24.00 | 100 tok | prefill 33775 ms (24.8 tok/s) | dense 18.0 + hc 5.5 + ple 0.6 + moe 16.6 + io 0.0 + lm 2.2 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 936/2048 | VmRSS 19208 MiB]
+dee lần 3: [23.19 tok/s | BEST 23.96 | 100 tok | prefill 33857 ms (24.7 tok/s) | dense 18.0 + hc 5.5 + ple 0.6 + moe 16.7 + io 0.0 + lm 2.3 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 936/2048 | VmRSS 19206 MiB]
+llama.cpp lần 1: prompt 805 token 7304 ms (110.2 token/s), sinh 19.49 token/s
+llama.cpp lần 2: prompt 805 token 7297 ms (110.3 token/s), sinh 19.50 token/s
+llama.cpp lần 3: prompt 805 token 7291 ms (110.4 token/s), sinh 19.49 token/s

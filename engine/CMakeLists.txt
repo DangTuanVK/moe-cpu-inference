@@ -1,3 +1,4 @@
+# Modified from dynamic-engram-engine (commit 3fc6f56); see CHANGES.md.
 cmake_minimum_required(VERSION 3.20)
 project(dynamic_engram_engine LANGUAGES CXX)
 
@@ -7,7 +8,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(OpenMP REQUIRED)
 
-set(GRACEMONT_FLAGS -O3 -march=gracemont -Wall -Wextra -Wpedantic)
+# [MODIFIED] begin
+# original: set(GRACEMONT_FLAGS -O3 -march=gracemont -Wall -Wextra -Wpedantic)
+# Local port: e.g. -DDEE_MARCH=icelake-server for CPUs with AVX512-VNNI+VL but no AVX-VNNI.
+set(DEE_MARCH "gracemont" CACHE STRING "Value passed to -march")
+set(GRACEMONT_FLAGS -O3 -march=${DEE_MARCH} -Wall -Wextra -Wpedantic)
+# [MODIFIED] end
 
 add_executable(dynamic_engram_cli
     tools/dynamic_engram_cli.cpp
