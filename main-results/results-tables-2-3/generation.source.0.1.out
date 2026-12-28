@@ -1,0 +1,24 @@
+====================================================================================================
+QWEN4-35B-A3B (57B Total w/ Engram) ON INTEL N100 | Mode: NATIVE GGUF
+  Startup: 0.61 s (GGUF 0.22 s + load 0.39 s) | VmRSS: 920.8 MiB | Threads: 24
+  Engram 20.5B N-Gram: ACTIVE (pread + O_DIRECT, 0 B RAM!) | 4-Branch HC: Q4_0 VNNI (1-Team F16C, -160 MiB)
+  lm_head: Full-Rank 1-Bit FWHT-256 Sieve (37.1 MiB -> Top-1024 | FR-Spec Draft 18.3 MiB 71k -> Top-256) | 30L DeltaNet FP16 + 10L QSA INT8 KV (max_seq=2048, ~22 MiB)
+  Wave 10 : Prefill=Sequential B=1 | MTP blk.40=OFF | MoE Top-P=1.00 (min_k=4) | L1D-Fused DeltaNet
+====================================================================================================
+
+[GENERATION] (+0 cached sys) | Generating up to 200 tokens...
+--- OUTPUT START ---
+The user wants comments added to each step of the function, keeping the code unchanged. Let me add inline comments.
+
+Note: the code has a quirk — `qs` is int8_t but values clamped to ±127, and bsums per group of 16. Let me just comment.
+
+I should reply in the same language as the user — the user wrote in English, so English.
+
+Let me produce the code with comments.</think>```cpp
+// Quantize a row of K floats into K/256 blocks of 256 values each (Q8_K format).
+inline void quantize_row_q8_k(const float *x, BlockQ8K *dst, int K) noexcept {
+    // Number of 256-element blocks in the row.
+    const int nb = K / 256;
+    for (int b = 0; b < nb; ++b) {
+[28.26 tok/s | BEST 29.29 | 200 tok | prefill 5372 ms (91.4 tok/s) | dense 17.4 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 2.1 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 690/2048 | VmRSS 18821 MiB]
+--- OUTPUT END ---

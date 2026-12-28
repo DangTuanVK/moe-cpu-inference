@@ -1,0 +1,2 @@
+[CROSS-SAM] Loaded 568 cross-session SAM tokens (2.2 KiB)
+[PREFILL] 64/491 tok (21.7 tok/s, 2.9 s)[PREFILL] 128/491 tok (23.1 tok/s, 5.5 s)[PREFILL] 192/491 tok (23.9 tok/s, 8.0 s)[PREFILL] 256/491 tok (24.3 tok/s, 10.5 s)[PREFILL] 320/491 tok (24.6 tok/s, 13.0 s)[PREFILL] 384/491 tok (24.8 tok/s, 15.5 s)[PREFILL] 448/491 tok (25.0 tok/s, 17.9 s)[PREFILL] 491/491 tok (25.0 tok/s, 19.6 s)

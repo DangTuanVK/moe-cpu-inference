@@ -1,0 +1,6 @@
+[CROSS-SAM] Loaded 568 cross-session SAM tokens (2.2 KiB)
+[DOC LO 64] 491 tok, 91.1 tok/s | ms/tok: dense 3.80 hc 1.72 ple 0.51 moe 4.92
+[SUY DOAN] 84 lượt, nháp 9.4 ms/lượt, một token 41.8 ms
+  MTP      | k=0: 2 lượt 39.1 ms | k=1: 6 lượt 57.1 ms | k=2: 46 lượt 68.4 ms | k=3: 2 lượt 85.6 ms | nhận 1: 49/57 | nhận 2: 29/43 | nhận 3: 3/3
+  tra 3-5  | k=1: 7 lượt 48.3 ms | nhận 1: 3/7
+  tra 6+   | k=1: 3 lượt 50.3 ms | k=2: 15 lượt 61.7 ms | nhận 1: 17/18 | nhận 2: 14/14

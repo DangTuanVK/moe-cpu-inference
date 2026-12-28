@@ -1,0 +1,25 @@
+====================================================================================================
+QWEN4-35B-A3B (57B Total w/ Engram) ON INTEL N100 | Mode: NATIVE GGUF
+  Startup: 0.65 s (GGUF 0.22 s + load 0.43 s) | VmRSS: 996.6 MiB | Threads: 24
+  Engram 20.5B N-Gram: ACTIVE (pread + O_DIRECT, 0 B RAM!) | 4-Branch HC: Q4_0 VNNI (1-Team F16C, -160 MiB)
+  lm_head: Full-Rank 1-Bit FWHT-256 Sieve (37.1 MiB -> Top-1024 | FR-Spec Draft 18.3 MiB 71k -> Top-256) | 30L DeltaNet FP16 + 10L QSA INT8 KV (max_seq=2048, ~22 MiB)
+  Wave 10 : Prefill=Sequential B=1 | MTP blk.40=OFF | MoE Top-P=1.00 (min_k=4) | L1D-Fused DeltaNet
+====================================================================================================
+
+[GENERATION] (+0 cached sys) | Generating up to 200 tokens...
+--- OUTPUT START ---
+The user asks for an explanation of the Linux page cache, from read to writeback. They want a concise but informative explanation. Let me structure it well: what the page cache is, data structures, read path, write path, writeback, dirty page management, flushers, fsync, reclaim, and maybe some tuning/observability.
+
+Language: English (user wrote in English).
+
+Let me be accurate and reasonably detailed but concise. Use headings and some bullet points.
+
+Key points:
+
+**What it is**: in-memory cache of file contents (and block device contents), indexed by (inode, page offset) via the address_space radix tree / xarray. Pages are page cache pages, mapped into user space or copied via read()/write().
+
+**Data structures**:
+- `struct address_space` embedded in inode (and block_device), holds `i_pages` xarray mapping page index → `struct page`.
+- LRU lists: active/inactive ×
+[26.58 tok/s | BEST 50.83 | 200 tok | prefill 538 ms (89.1 tok/s) | dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 247/2048 | VmRSS 16349 MiB]
+--- OUTPUT END ---

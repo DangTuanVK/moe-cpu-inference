@@ -1,0 +1,62 @@
+nong [khác 0.2] [27.83 tok/s 8 tok  prefill 9306 ms (89.9 tok/s)  dense 17.6 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 2.4 ms  [DOC LO 64] 837 tok, 89.9 tok/s | ms/tok: dense 3.92 hc 1.77 ple 0.51 moe 4.90
+doc.gop.1 [khác 0.2] [28.53 tok/s 8 tok  prefill 27639 ms (30.3 tok/s)  dense 17.5 + hc 5.2 + ple 0.6 + moe 10.0 + io 0.0 + lm 1.7 ms  
+doc.lo16.1 [khác 0.2] [27.52 tok/s 8 tok  prefill 12342 ms (67.8 tok/s)  dense 17.6 + hc 5.3 + ple 0.7 + moe 10.1 + io 0.0 + lm 2.7 ms  [DOC LO 16] 837 tok, 67.8 tok/s | ms/tok: dense 4.22 hc 1.91 ple 0.52 moe 8.09
+doc.lo64.1 [khác 0.1] [28.16 tok/s 8 tok  prefill 9270 ms (90.3 tok/s)  dense 17.6 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 1.9 ms  [DOC LO 64] 837 tok, 90.3 tok/s | ms/tok: dense 3.91 hc 1.73 ple 0.51 moe 4.91
+doc.lo128.1 [khác 0.1] [26.87 tok/s 8 tok  prefill 8902 ms (94.0 tok/s)  dense 17.7 + hc 5.3 + ple 0.7 + moe 10.8 + io 0.0 + lm 2.7 ms  [DOC LO 128] 837 tok, 94.0 tok/s | ms/tok: dense 3.79 hc 1.58 ple 0.51 moe 4.74
+doc.goc.1 [khác 0.1] [23.46 tok/s 8 tok  prefill 33140 ms (25.3 tok/s)  dense 17.4 + hc 5.1 + ple 0.7 + moe 16.7 + io 0.0 + lm 2.6 ms  
+sinh.anh.0.1 [khác 0.1] [28.28 tok/s 200 tok  prefill 542 ms (88.6 tok/s)  dense 16.7 + hc 5.2 + ple 0.6 + moe 10.8 + io 0.0 + lm 2.0 ms  [DOC LO 64] 48 tok, 88.6 tok/s | ms/tok: dense 3.72 hc 1.77 ple 0.51 moe 5.14
+sinh.anh.1.1 [khác 0.3] [30.10 tok/s 200 tok  prefill 540 ms (88.8 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 88.8 tok/s | ms/tok: dense 3.69 hc 1.80 ple 0.50 moe 5.12
+sinh.anh.3.1 [khác 0.1] [26.58 tok/s 200 tok  prefill 538 ms (89.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 89.1 tok/s | ms/tok: dense 3.68 hc 1.77 ple 0.50 moe 5.15
+sinh.anh.tu.1 [khác 0.1] [30.50 tok/s 200 tok  prefill 548 ms (87.6 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 87.6 tok/s | ms/tok: dense 3.71 hc 1.85 ple 0.51 moe 5.19
+sinh.anh.goc.1 [khác 0.1] [23.70 tok/s 200 tok  prefill 2269 ms (21.2 tok/s)  dense 16.7 + hc 5.1 + ple 0.6 + moe 17.6 + io 0.0 + lm 2.2 ms  
+sinh.viet.0.1 [khác 0.2] [28.05 tok/s 200 tok  prefill 561 ms (89.1 tok/s)  dense 16.8 + hc 5.3 + ple 0.6 + moe 10.8 + io 0.0 + lm 2.2 ms  [DOC LO 64] 50 tok, 89.1 tok/s | ms/tok: dense 3.66 hc 1.81 ple 0.51 moe 5.10
+sinh.viet.1.1 [khác 0.2] [31.47 tok/s 200 tok  prefill 563 ms (88.8 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 88.8 tok/s | ms/tok: dense 3.69 hc 1.86 ple 0.52 moe 5.06
+sinh.viet.3.1 [khác 0.1] [27.14 tok/s 200 tok  prefill 557 ms (89.8 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.8 tok/s | ms/tok: dense 3.68 hc 1.77 ple 0.51 moe 5.04
+sinh.viet.tu.1 [khác 0.1] [30.99 tok/s 200 tok  prefill 563 ms (88.8 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 88.8 tok/s | ms/tok: dense 3.69 hc 1.87 ple 0.51 moe 5.05
+sinh.viet.goc.1 [khác 0.2] [23.50 tok/s 200 tok  prefill 2328 ms (21.5 tok/s)  dense 16.8 + hc 5.1 + ple 0.6 + moe 17.9 + io 0.0 + lm 2.1 ms  
+sinh.ma.0.1 [khác 0.1] [28.26 tok/s 200 tok  prefill 5372 ms (91.4 tok/s)  dense 17.4 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 2.1 ms  [DOC LO 64] 491 tok, 91.4 tok/s | ms/tok: dense 3.82 hc 1.70 ple 0.51 moe 4.89
+sinh.ma.1.1 [khác 0.1] [32.29 tok/s 200 tok  prefill 5391 ms (91.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.1 tok/s | ms/tok: dense 3.81 hc 1.74 ple 0.52 moe 4.89
+sinh.ma.3.1 [khác 0.2] [35.16 tok/s 200 tok  prefill 5392 ms (91.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.1 tok/s | ms/tok: dense 3.80 hc 1.75 ple 0.51 moe 4.89
+sinh.ma.tu.1 [khác 0.1] [34.74 tok/s 200 tok  prefill 5389 ms (91.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.1 tok/s | ms/tok: dense 3.80 hc 1.72 ple 0.51 moe 4.92
+sinh.ma.goc.1 [khác 0.1] [24.00 tok/s 200 tok  prefill 19629 ms (25.0 tok/s)  dense 17.3 + hc 5.2 + ple 0.6 + moe 16.6 + io 0.0 + lm 2.0 ms  
+doc.lo16.2 [khác 0.1] [28.31 tok/s 8 tok  prefill 12327 ms (67.9 tok/s)  dense 17.5 + hc 5.2 + ple 0.6 + moe 10.0 + io 0.0 + lm 1.9 ms  [DOC LO 16] 837 tok, 67.9 tok/s | ms/tok: dense 4.21 hc 1.91 ple 0.52 moe 8.07
+doc.lo64.2 [khác 0.1] [27.83 tok/s 8 tok  prefill 9297 ms (90.0 tok/s)  dense 17.6 + hc 5.1 + ple 0.6 + moe 10.0 + io 0.0 + lm 2.6 ms  [DOC LO 64] 837 tok, 90.0 tok/s | ms/tok: dense 3.91 hc 1.77 ple 0.51 moe 4.90
+doc.lo128.2 [khác 0.1] [27.85 tok/s 8 tok  prefill 8903 ms (94.0 tok/s)  dense 17.7 + hc 5.2 + ple 0.7 + moe 10.1 + io 0.0 + lm 2.2 ms  [DOC LO 128] 837 tok, 94.0 tok/s | ms/tok: dense 3.81 hc 1.57 ple 0.50 moe 4.74
+doc.goc.2 [khác 0.1] [23.70 tok/s 8 tok  prefill 33237 ms (25.2 tok/s)  dense 17.4 + hc 5.1 + ple 0.6 + moe 17.0 + io 0.0 + lm 2.0 ms  
+doc.gop.2 [khác 0.1] [27.84 tok/s 8 tok  prefill 27698 ms (30.2 tok/s)  dense 17.6 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 2.3 ms  
+sinh.anh.1.2 [khác 0.2] [30.07 tok/s 200 tok  prefill 547 ms (87.7 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 87.7 tok/s | ms/tok: dense 3.71 hc 1.92 ple 0.51 moe 5.13
+sinh.anh.3.2 [khác 0.2] [26.63 tok/s 200 tok  prefill 540 ms (88.9 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 88.9 tok/s | ms/tok: dense 3.67 hc 1.79 ple 0.51 moe 5.13
+sinh.anh.tu.2 [khác 0.1] [29.26 tok/s 200 tok  prefill 541 ms (88.7 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 88.7 tok/s | ms/tok: dense 3.69 hc 1.84 ple 0.51 moe 5.11
+sinh.anh.goc.2 [khác 0.1] [23.80 tok/s 200 tok  prefill 2268 ms (21.2 tok/s)  dense 16.7 + hc 5.1 + ple 0.6 + moe 17.6 + io 0.0 + lm 2.0 ms  
+sinh.anh.0.2 [khác 0.1] [28.15 tok/s 200 tok  prefill 548 ms (87.6 tok/s)  dense 16.8 + hc 5.2 + ple 0.6 + moe 10.7 + io 0.0 + lm 2.2 ms  [DOC LO 64] 48 tok, 87.6 tok/s | ms/tok: dense 3.76 hc 1.86 ple 0.51 moe 5.13
+sinh.viet.1.2 [khác 0.2] [31.45 tok/s 200 tok  prefill 561 ms (89.2 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.2 tok/s | ms/tok: dense 3.67 hc 1.85 ple 0.51 moe 5.06
+sinh.viet.3.2 [khác 0.2] [27.12 tok/s 200 tok  prefill 559 ms (89.5 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.5 tok/s | ms/tok: dense 3.66 hc 1.76 ple 0.52 moe 5.09
+sinh.viet.tu.2 [khác 0.2] [31.41 tok/s 200 tok  prefill 559 ms (89.5 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.5 tok/s | ms/tok: dense 3.65 hc 1.77 ple 0.52 moe 5.09
+sinh.viet.goc.2 [khác 0.1] [23.47 tok/s 200 tok  prefill 2332 ms (21.4 tok/s)  dense 16.7 + hc 5.1 + ple 0.6 + moe 17.9 + io 0.0 + lm 2.2 ms  
+sinh.viet.0.2 [khác 0.1] [28.21 tok/s 200 tok  prefill 560 ms (89.2 tok/s)  dense 16.8 + hc 5.3 + ple 0.6 + moe 10.6 + io 0.0 + lm 2.1 ms  [DOC LO 64] 50 tok, 89.2 tok/s | ms/tok: dense 3.68 hc 1.81 ple 0.52 moe 5.05
+sinh.ma.1.2 [khác 0.1] [32.80 tok/s 200 tok  prefill 5397 ms (91.0 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.0 tok/s | ms/tok: dense 3.82 hc 1.73 ple 0.52 moe 4.90
+sinh.ma.3.2 [khác 0.1] [35.35 tok/s 200 tok  prefill 5382 ms (91.2 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.2 tok/s | ms/tok: dense 3.82 hc 1.72 ple 0.52 moe 4.88
+sinh.ma.tu.2 [khác 0.1] [34.49 tok/s 200 tok  prefill 5374 ms (91.4 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.4 tok/s | ms/tok: dense 3.79 hc 1.72 ple 0.53 moe 4.89
+sinh.ma.goc.2 [khác 0.1] [24.05 tok/s 200 tok  prefill 19619 ms (25.0 tok/s)  dense 17.3 + hc 5.1 + ple 0.6 + moe 16.7 + io 0.0 + lm 1.9 ms  
+sinh.ma.0.2 [khác 0.1] [28.20 tok/s 200 tok  prefill 5385 ms (91.2 tok/s)  dense 17.4 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 2.1 ms  [DOC LO 64] 491 tok, 91.2 tok/s | ms/tok: dense 3.82 hc 1.71 ple 0.52 moe 4.90
+doc.lo64.3 [khác 0.1] [28.28 tok/s 8 tok  prefill 9296 ms (90.0 tok/s)  dense 17.5 + hc 5.2 + ple 0.6 + moe 10.1 + io 0.0 + lm 1.9 ms  [DOC LO 64] 837 tok, 90.0 tok/s | ms/tok: dense 3.88 hc 1.80 ple 0.51 moe 4.90
+doc.lo128.3 [khác 0.1] [27.88 tok/s 8 tok  prefill 8898 ms (94.1 tok/s)  dense 17.7 + hc 5.2 + ple 0.7 + moe 10.1 + io 0.0 + lm 2.3 ms  [DOC LO 128] 837 tok, 94.1 tok/s | ms/tok: dense 3.79 hc 1.57 ple 0.52 moe 4.73
+doc.goc.3 [khác 0.1] [23.69 tok/s 8 tok  prefill 33255 ms (25.2 tok/s)  dense 17.5 + hc 5.2 + ple 0.6 + moe 17.0 + io 0.0 + lm 1.9 ms  
+doc.gop.3 [khác 0.1] [28.29 tok/s 8 tok  prefill 27645 ms (30.3 tok/s)  dense 17.6 + hc 5.2 + ple 0.6 + moe 10.0 + io 0.0 + lm 1.9 ms  
+doc.lo16.3 [khác 0.1] [28.17 tok/s 8 tok  prefill 12328 ms (67.9 tok/s)  dense 17.6 + hc 5.2 + ple 0.7 + moe 10.0 + io 0.0 + lm 2.0 ms  [DOC LO 16] 837 tok, 67.9 tok/s | ms/tok: dense 4.22 hc 1.91 ple 0.52 moe 8.07
+sinh.anh.3.3 [khác 0.1] [26.49 tok/s 200 tok  prefill 552 ms (87.0 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 87.0 tok/s | ms/tok: dense 3.74 hc 1.86 ple 0.52 moe 5.15
+sinh.anh.tu.3 [khác 0.2] [29.11 tok/s 200 tok  prefill 540 ms (88.8 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 88.8 tok/s | ms/tok: dense 3.68 hc 1.80 ple 0.52 moe 5.13
+sinh.anh.goc.3 [khác 0.1] [23.62 tok/s 200 tok  prefill 2272 ms (21.1 tok/s)  dense 16.7 + hc 5.1 + ple 0.6 + moe 17.8 + io 0.0 + lm 2.1 ms  
+sinh.anh.0.3 [khác 0.1] [28.16 tok/s 200 tok  prefill 548 ms (87.7 tok/s)  dense 16.8 + hc 5.2 + ple 0.6 + moe 10.8 + io 0.0 + lm 2.0 ms  [DOC LO 64] 48 tok, 87.7 tok/s | ms/tok: dense 3.72 hc 1.89 ple 0.51 moe 5.13
+sinh.anh.1.3 [khác 0.1] [30.34 tok/s 200 tok  prefill 543 ms (88.5 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 48 tok, 88.5 tok/s | ms/tok: dense 3.71 hc 1.76 ple 0.52 moe 5.16
+sinh.viet.3.3 [khác 0.1] [27.00 tok/s 200 tok  prefill 563 ms (88.9 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 88.9 tok/s | ms/tok: dense 3.70 hc 1.75 ple 0.52 moe 5.03
+sinh.viet.tu.3 [khác 0.2] [31.35 tok/s 200 tok  prefill 561 ms (89.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.1 tok/s | ms/tok: dense 3.69 hc 1.82 ple 0.52 moe 5.06
+sinh.viet.goc.3 [khác 0.1] [23.66 tok/s 200 tok  prefill 2329 ms (21.5 tok/s)  dense 16.7 + hc 5.1 + ple 0.6 + moe 17.8 + io 0.0 + lm 1.9 ms  
+sinh.viet.0.3 [khác 0.1] [28.24 tok/s 200 tok  prefill 561 ms (89.1 tok/s)  dense 16.7 + hc 5.2 + ple 0.6 + moe 10.7 + io 0.0 + lm 2.1 ms  [DOC LO 64] 50 tok, 89.1 tok/s | ms/tok: dense 3.71 hc 1.79 ple 0.52 moe 5.06
+sinh.viet.1.3 [khác 0.1] [31.35 tok/s 200 tok  prefill 559 ms (89.5 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 50 tok, 89.5 tok/s | ms/tok: dense 3.68 hc 1.78 ple 0.53 moe 5.05
+sinh.ma.3.3 [khác 0.1] [35.24 tok/s 200 tok  prefill 5390 ms (91.1 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.1 tok/s | ms/tok: dense 3.84 hc 1.73 ple 0.51 moe 4.88
+sinh.ma.tu.3 [khác 0.1] [34.72 tok/s 200 tok  prefill 5401 ms (90.9 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 90.9 tok/s | ms/tok: dense 3.82 hc 1.73 ple 0.52 moe 4.91
+sinh.ma.goc.3 [khác 0.1] [23.94 tok/s 200 tok  prefill 19619 ms (25.0 tok/s)  dense 17.3 + hc 5.1 + ple 0.6 + moe 16.6 + io 0.0 + lm 2.2 ms  
+sinh.ma.0.3 [khác 0.1] [28.06 tok/s 200 tok  prefill 5412 ms (90.7 tok/s)  dense 17.4 + hc 5.3 + ple 0.7 + moe 10.2 + io 0.0 + lm 2.1 ms  [DOC LO 64] 491 tok, 90.7 tok/s | ms/tok: dense 3.84 hc 1.74 ple 0.52 moe 4.90
+sinh.ma.1.3 [khác 0.1] [32.77 tok/s 200 tok  prefill 5383 ms (91.2 tok/s)  dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms  [DOC LO 64] 491 tok, 91.2 tok/s | ms/tok: dense 3.79 hc 1.74 ple 0.52 moe 4.89
+XONG

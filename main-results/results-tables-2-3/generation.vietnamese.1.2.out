@@ -1,0 +1,27 @@
+====================================================================================================
+QWEN4-35B-A3B (57B Total w/ Engram) ON INTEL N100 | Mode: NATIVE GGUF
+  Startup: 0.65 s (GGUF 0.22 s + load 0.43 s) | VmRSS: 996.3 MiB | Threads: 24
+  Engram 20.5B N-Gram: ACTIVE (pread + O_DIRECT, 0 B RAM!) | 4-Branch HC: Q4_0 VNNI (1-Team F16C, -160 MiB)
+  lm_head: Full-Rank 1-Bit FWHT-256 Sieve (37.1 MiB -> Top-1024 | FR-Spec Draft 18.3 MiB 71k -> Top-256) | 30L DeltaNet FP16 + 10L QSA INT8 KV (max_seq=2048, ~22 MiB)
+  Wave 10 : Prefill=Sequential B=1 | MTP blk.40=OFF | MoE Top-P=1.00 (min_k=4) | L1D-Fused DeltaNet
+====================================================================================================
+
+[GENERATION] (+0 cached sys) | Generating up to 200 tokens...
+--- OUTPUT START ---
+The user asks in Vietnamese to explain how CPU cache works. I should answer in Vietnamese, concise but informative. Let me structure it well.
+
+Key points:
+- Why cache exists: CPU much faster than RAM (memory wall)
+- Hierarchy: L1, L2, L3 (L4)
+- Principle of locality: temporal and spatial locality
+- Structure: cache divided into lines/cache lines (64 bytes typically), sets, ways (associativity: direct mapped, set associative, fully associative)
+- Address split: tag, index, offset
+- How lookup works: CPU sends address → check tag → hit/miss
+- Write policies: write-through, write-back with dirty bit
+- Replacement policies: LRU, etc.
+- Inclusion policies: inclusive/exclusive/non-inclusive
+- MESI coherence protocol for multi-core
+- Miss types: 3C (compulsory, capacity, conflict)
+- Example numbers: L1
+[31.45 tok/s | BEST 39.91 | 200 tok | prefill 561 ms (89.2 tok/s) | dense 0.0 + hc 0.0 + ple 0.0 + moe 0.0 + io 0.0 + lm 0.0 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 249/2048 | VmRSS 16049 MiB]
+--- OUTPUT END ---

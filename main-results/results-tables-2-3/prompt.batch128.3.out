@@ -1,0 +1,13 @@
+====================================================================================================
+QWEN4-35B-A3B (57B Total w/ Engram) ON INTEL N100 | Mode: NATIVE GGUF
+  Startup: 0.61 s (GGUF 0.22 s + load 0.39 s) | VmRSS: 920.9 MiB | Threads: 24
+  Engram 20.5B N-Gram: ACTIVE (pread + O_DIRECT, 0 B RAM!) | 4-Branch HC: Q4_0 VNNI (1-Team F16C, -160 MiB)
+  lm_head: Full-Rank 1-Bit FWHT-256 Sieve (37.1 MiB -> Top-1024 | FR-Spec Draft 18.3 MiB 71k -> Top-256) | 30L DeltaNet FP16 + 10L QSA INT8 KV (max_seq=2048, ~22 MiB)
+  Wave 10 : Prefill=Sequential B=1 | MTP blk.40=OFF | MoE Top-P=1.00 (min_k=4) | L1D-Fused DeltaNet
+====================================================================================================
+
+[GENERATION] (+0 cached sys) | Generating up to 8 tokens...
+--- OUTPUT START ---
+The user wants a summary of this text
+[27.88 tok/s | BEST 28.76 | 8 tok | prefill 8898 ms (94.1 tok/s) | dense 17.7 + hc 5.2 + ple 0.7 + moe 10.1 + io 0.0 + lm 2.3 ms | k_eff 8.00/8 | hot-hit 100.0% | ctx 844/2048 | VmRSS 18977 MiB]
+--- OUTPUT END ---
